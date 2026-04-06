@@ -1,0 +1,4 @@
+# Inherits all deps from ../requirements.txt — install that first.
+# Additional deps for the EO XML corrector agent:
+chainlit>=1.0.0
+lxml>=5.0.0

@@ -1,0 +1,209 @@
+{
+  "version": "1.0",
+  "description": "Human-maintained schema reference for EO (Engineering Order) XML custom tags used in the APJC system. Add new tags here as they are encountered. The agent injects this as context into every LLM prompt so the model understands domain-specific markup.",
+  "document_root": "eo",
+  "namespace": "ATA iSpec 2200 / APJC custom SGML-derived XML",
+  "tags": [
+    {
+      "tag": "eo",
+      "description": "Root element of an Engineering Order document.",
+      "attributes": [],
+      "children": ["append", "header", "body"],
+      "parent": null,
+      "notes": "Must appear exactly once as the document root. The DOCTYPE declaration declares all image entities used within."
+    },
+    {
+      "tag": "append",
+      "description": "Appendix section of the EO. Contains supplementary content such as tables, figures, and task items appended to the main body.",
+      "attributes": [],
+      "children": ["l1item", "table", "para", "figure"],
+      "parent": "eo",
+      "notes": "Analogous to an appendix in a printed document."
+    },
+    {
+      "tag": "l1item",
+      "description": "Level-1 list item or section container. Used to group related content blocks within an appendix or body section.",
+      "attributes": [
+        {"name": "id", "required": false, "description": "Unique identifier for cross-referencing"}
+      ],
+      "children": ["para", "table", "figure", "l2item", "warning", "caution", "note"],
+      "parent": "append",
+      "notes": "Nesting level 1. Do not place block elements (table, figure) directly inside para within l1item."
+    },
+    {
+      "tag": "l2item",
+      "description": "Level-2 list item, nested inside l1item.",
+      "attributes": [
+        {"name": "id", "required": false, "description": "Unique identifier"}
+      ],
+      "children": ["para", "table", "figure", "warning", "caution", "note"],
+      "parent": "l1item",
+      "notes": "Nesting level 2."
+    },
+    {
+      "tag": "para",
+      "description": "Paragraph of text content.",
+      "attributes": [],
+      "children": ["#text", "bold", "italic", "ref", "entityref"],
+      "parent": "l1item | l2item | append | td | entry",
+      "notes": "Inline elements only inside para. Do not nest block elements (table, figure) inside para."
+    },
+    {
+      "tag": "table",
+      "description": "CALS-style table. Must contain exactly one tgroup child.",
+      "attributes": [
+        {"name": "id", "required": true, "description": "Unique table identifier, used for cross-referencing (e.g. izr_kmq_wgc)"},
+        {"name": "frame", "required": false, "description": "Border style: all | topbot | sides | top | bottom | none"}
+      ],
+      "children": ["title", "tgroup"],
+      "parent": "l1item | l2item | append",
+      "notes": "Follows CALS table model. id attribute is required for all tables."
+    },
+    {
+      "tag": "tgroup",
+      "description": "Table group. Defines column layout and contains thead/tbody.",
+      "attributes": [
+        {"name": "cols", "required": true, "description": "Number of columns (integer). Must match the number of colspec children."},
+        {"name": "align", "required": false, "description": "Default column alignment: left | right | center | justify | char"},
+        {"name": "char", "required": false, "description": "Character for char alignment"},
+        {"name": "charoff", "required": false, "description": "Offset for char alignment"}
+      ],
+      "children": ["colspec", "spanspec", "thead", "tbody"],
+      "parent": "table",
+      "notes": "colspec elements must be declared before spanspec, thead, and tbody. The number of colspec elements must equal the cols attribute value."
+    },
+    {
+      "tag": "colspec",
+      "description": "Column specification within a tgroup. Defines name, width, and alignment of one column.",
+      "attributes": [
+        {"name": "colname", "required": true, "description": "Unique column name within this tgroup. Referenced by spanspec/@namest and spanspec/@nameend, and by entry/@colname."},
+        {"name": "colwidth", "required": false, "description": "Column width, e.g. '1.05*' (proportional) or '3cm' (fixed)"},
+        {"name": "align", "required": false, "description": "Column alignment override"}
+      ],
+      "children": [],
+      "parent": "tgroup",
+      "notes": "Must be declared in order. The first colspec/@colname is the valid value for spanspec/@namest (start of span). The last colspec/@colname is the valid value for spanspec/@nameend (end of span)."
+    },
+    {
+      "tag": "spanspec",
+      "description": "Defines a named column span for use in table entries. Specifies which columns a spanning entry covers.",
+      "attributes": [
+        {"name": "spanname", "required": true, "description": "Name for this span, referenced by entry/@spanname"},
+        {"name": "namest", "required": true, "description": "colname of the FIRST (leftmost) column in the span. MUST match the first colspec/@colname in this tgroup."},
+        {"name": "nameend", "required": true, "description": "colname of the LAST (rightmost) column in the span. MUST match the last colspec/@colname in this tgroup."},
+        {"name": "align", "required": false, "description": "Alignment of spanning entries"}
+      ],
+      "children": [],
+      "parent": "tgroup",
+      "notes": "CRITICAL RULE: namest must equal the first colspec/@colname in the same tgroup, and nameend must equal the last colspec/@colname. Referencing a middle colspec is a common authoring error."
+    },
+    {
+      "tag": "thead",
+      "description": "Table header rows. Contains one or more row elements.",
+      "attributes": [
+        {"name": "valign", "required": false, "description": "Vertical alignment: top | middle | bottom"}
+      ],
+      "children": ["row"],
+      "parent": "tgroup",
+      "notes": "Header rows repeat on multi-page output."
+    },
+    {
+      "tag": "tbody",
+      "description": "Table body rows. Contains one or more row elements.",
+      "attributes": [
+        {"name": "valign", "required": false, "description": "Vertical alignment: top | middle | bottom"}
+      ],
+      "children": ["row"],
+      "parent": "tgroup",
+      "notes": "Main data rows of the table."
+    },
+    {
+      "tag": "row",
+      "description": "A single table row inside thead or tbody.",
+      "attributes": [],
+      "children": ["entry"],
+      "parent": "thead | tbody",
+      "notes": "Number of entry elements should not exceed cols value of parent tgroup."
+    },
+    {
+      "tag": "entry",
+      "description": "A single table cell.",
+      "attributes": [
+        {"name": "colname", "required": false, "description": "Which column this entry occupies (must match a colspec/@colname)"},
+        {"name": "spanname", "required": false, "description": "Named span (must match a spanspec/@spanname) — used for spanning cells"},
+        {"name": "align", "required": false, "description": "Cell alignment override"},
+        {"name": "valign", "required": false, "description": "Vertical alignment override"}
+      ],
+      "children": ["para", "#text"],
+      "parent": "row",
+      "notes": "Use spanname (not colname) for spanning entries. Do not use both colname and spanname on the same entry."
+    },
+    {
+      "tag": "figure",
+      "description": "A figure containing an image entity reference.",
+      "attributes": [
+        {"name": "id", "required": false, "description": "Unique identifier"},
+        {"name": "frame", "required": false, "description": "Border: all | none"}
+      ],
+      "children": ["title", "graphic"],
+      "parent": "l1item | l2item | append",
+      "notes": "Images are declared as NDATA entities in the DOCTYPE and referenced via graphic/@entityref."
+    },
+    {
+      "tag": "graphic",
+      "description": "Image placeholder referencing an entity declared in the DOCTYPE.",
+      "attributes": [
+        {"name": "entityref", "required": true, "description": "Entity name declared in DOCTYPE (e.g. EO-EL44-0112-0001). Must match exactly — case-sensitive."}
+      ],
+      "children": [],
+      "parent": "figure",
+      "notes": "If entityref does not match a DOCTYPE entity declaration, the APJC sequencer logs ENTITY NOT FOUND."
+    },
+    {
+      "tag": "warning",
+      "description": "Warning callout block. Content must precede the relevant procedure step.",
+      "attributes": [],
+      "children": ["para"],
+      "parent": "l1item | l2item",
+      "notes": "Rendered with a visible WARNING label in output."
+    },
+    {
+      "tag": "caution",
+      "description": "Caution callout block.",
+      "attributes": [],
+      "children": ["para"],
+      "parent": "l1item | l2item",
+      "notes": "Rendered with a visible CAUTION label in output."
+    },
+    {
+      "tag": "note",
+      "description": "Informational note block.",
+      "attributes": [],
+      "children": ["para"],
+      "parent": "l1item | l2item",
+      "notes": "Rendered with a NOTE label in output."
+    }
+  ],
+  "common_errors": [
+    {
+      "error": "spanspec namest/nameend referencing wrong colspec",
+      "description": "namest does not match the first colspec/@colname or nameend does not match the last colspec/@colname in the tgroup.",
+      "fix": "Set namest to first colspec/@colname and nameend to last colspec/@colname."
+    },
+    {
+      "error": "ENTITY NOT FOUND",
+      "description": "A graphic/@entityref value has no matching <!ENTITY> declaration in the DOCTYPE, or the entity file is missing from disk.",
+      "fix": "Add the missing <!ENTITY> declaration to the DOCTYPE, or correct the entityref to match an existing declaration."
+    },
+    {
+      "error": "cols mismatch",
+      "description": "The tgroup/@cols value does not match the number of colspec elements.",
+      "fix": "Update tgroup/@cols to equal the actual number of colspec children."
+    },
+    {
+      "error": "entry references unknown colname",
+      "description": "entry/@colname or spanspec/@namest/nameend references a colspec/@colname that does not exist in this tgroup.",
+      "fix": "Correct the reference to match an existing colspec/@colname in the same tgroup."
+    }
+  ]
+}

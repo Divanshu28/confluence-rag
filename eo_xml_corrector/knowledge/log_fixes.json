@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "description": "Known APJC EO XML fix rules. Each rule maps a log error pattern or structural check to a deterministic XML correction.",
+  "rules": [
+    {
+      "id": "spanspec-namest-nameend",
+      "type": "structural",
+      "description": "spanspec namest must reference the first colspec colname in the same tgroup; nameend must reference the last colspec colname.",
+      "log_pattern": null,
+      "log_example": null,
+      "xml_check": "tgroup contains spanspec where namest != first colspec/@colname OR nameend != last colspec/@colname",
+      "fix_summary": "Set spanspec/@namest to first colspec/@colname and spanspec/@nameend to last colspec/@colname within the same tgroup.",
+      "added": "2026-04-07",
+      "confirmed_by": "manual"
+    },
+    {
+      "id": "entity-not-found",
+      "type": "log_driven",
+      "description": "An entity ID referenced in processing was not found. The EO XML references an entity not present in the APJC database.",
+      "log_pattern": "ENTITY \\[ ([A-Z0-9_\\-]+) \\] NOT FOUND",
+      "log_example": "ENTITY [ EO_EL44-0010 ] NOT FOUND",
+      "xml_check": "Entity ID from log is referenced in XML but has no corresponding record",
+      "fix_summary": "Flag the missing entity ID for manual review. The EO XML may reference an entity that has not yet been loaded into the system.",
+      "added": "2026-04-07",
+      "confirmed_by": "manual"
+    }
+  ]
+}

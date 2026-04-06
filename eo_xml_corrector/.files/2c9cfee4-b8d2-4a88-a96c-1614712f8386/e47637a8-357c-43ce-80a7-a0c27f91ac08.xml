@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE eo[
+        <!NOTATION jpg SYSTEM "jpg">
+        <!NOTATION png PUBLIC "-//W3C//NOTATION Portable Network Graphics//EN">
+        <!ENTITY EO-EK44-0048-0002 SYSTEM "44-0048b.JPG" NDATA jpg >
+        <!ENTITY EO-EL44-0112-0001 SYSTEM "EL44-00112 Figure 1.JPG" NDATA jpg >
+        <!ENTITY EO-EL44-0112-0003 SYSTEM "EL44-00112 Figure.JPG" NDATA jpg >
+        <!ENTITY EO-EL44-0112-0005 SYSTEM "EL44-00112 Figure _2.JPG" NDATA jpg >
+        <!ENTITY EO-EL44-0112-0002 SYSTEM "EL44-00112 Table 3  Figure 3-.JPG" NDATA jpg >
+        <!ENTITY EO-EL44-0112-0004 SYSTEM "EL44-00112Table 3.JPG" NDATA jpg >
+        <!ENTITY S370985_SIGN SYSTEM "S370985_SIGN.PNG" NDATA png >
+        <!ENTITY S163273_SIGN SYSTEM "S163273_SIGN.PNG" NDATA png >
+        <!ENTITY S384112_SIGN SYSTEM "S384112_SIGN.PNG" NDATA png >
+]>
+<eo>
+   <append>
+      <l1item>
+         <table id="izr_kmq_wgc">
+            <tgroup charoff="50" char=" " cols="3" align="left">
+               <colspec colname="colspec2" colwidth="1.05*"/>
+               <colspec colname="col1" colwidth="2.39*"/>
+               <colspec colname="newCol3" colwidth="1.6*"/>
+               <spanspec spanname="whole" align="center" nameend="newCol3" namest="col1"/>
+               <thead valign="bottom">
+                  <row>
+                     <entry>
+                        <para>SYSTEM</para>
+                     </entry>
+                     <entry>
+                        <para>RESULT</para>
+                        <para>PASS / FAIL / N/A.</para>
+                     </entry>
+                     <entry>
+                        <para>NOTES</para>
+                     </entry>
+                  </row>
+                  <row>
+                     <entry>
+                        <para/>
+                     </entry>
+                     <entry>
+                        <para/>
+                     </entry>
+                     <entry>
+                        <para/>
+                     </entry>
+                  </row>
+               </thead>
+               <tbody valign="top">
+                  <row>
+                     <entry>
+                        <para>GREEN SYSTEM</para>
+                     </entry>
+                     <entry>
+                        <para/>
+                     </entry>
+                     <entry>
+                        <para/>
+                     </entry>
+                  </row>
+                  <row>
+                     <entry>
+                        <para>YELLOW SYSTEM</para>
+                     </entry>
+                     <entry>
+                        <para/>
+                     </entry>
+                     <entry>
+                        <para/>
+                     </entry>
+                  </row>
+               </tbody>
+            </tgroup>
+         </table>
+      </l1item>
+   </append>
+</eo>

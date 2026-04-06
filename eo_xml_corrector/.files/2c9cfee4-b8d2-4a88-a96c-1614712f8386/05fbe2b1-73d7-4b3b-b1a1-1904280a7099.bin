@@ -1,0 +1,55 @@
+2026-04-06 15:46:06.519 [INIT][MCMTrace::Init]
+   *** LOG INITIALIZATION DONE ***
+Log Level set to [HISTORY]2026-04-06 15:46:06.519 [HIST][Start Sequencer, PUBID = A6EEA-INT-270326-A | FILENAME = A6EEA INT 270326 A03-04-2026170501 | TIME = 20260406 11:46:05.1602836 | TransacID = 413]
+2026-04-06 15:46:06.519 [HIST][Config::Init] ==>
+ |- DB_Path         : F:\Apps\APJC\DATABASES\WorkDB.db3
+ |- WorkingDir      : F:\Apps\APJC\PROCESS\SEQUENCER\DATA
+ |- PublicationPath : F:\Apps\APJC_DATA\PUBLICATIONS
+ |- TaskExtractPath : F:\Apps\APJC\TASK_EXTRACT
+
+2026-04-06 15:46:06.519 [HIST][Sequencer::LoadWorkPackage] ==>
+Loaded Work Package
+2026-04-06 15:46:06.550 [HIST][SEQUENCER::Sequencer::Perform]
+2026-04-06 15:46:06.566 [HIST][Sequencer::UpdateStatusCode] ==>
+Add Status : 200
+2026-04-06 15:46:06.566 [HIST][Sequencer::UpdateWPStatus] ==>
+Add Status : InProgress -> Start sequencer
+2026-04-06 15:46:06.582 [HIST][Sequencer::UpdateWPStatus] ==>
+Status Added
+2026-04-06 15:46:06.582 [HIST][SEQUENCER::Sequencer::Extract] ==>
+START
+2026-04-06 15:46:06.582 [HIST][SEQUENCER::Sequencer::Extract] ==>
+END
+
+2026-04-06 15:46:11.769 [HIST][|---- EXTRACT_ENTITY [ AJCPPRINT : 0 -  ] -> START PROCESSING ----| ]
+2026-04-06 15:46:11.769 [HIST][Sequencer::UpdateStatusCode] ==>
+Add Status : 201
+2026-04-06 15:46:11.910 [HIST][Sequencer::UpdateWPStatus] ==>
+Add Status : InProgress -> ENTITY [ EO_EL44-0010 ] NOT FOUND
+2026-04-06 15:46:11.910 [HIST][Sequencer::UpdateWPStatus] ==>
+Status Added
+2026-04-06 15:46:11.910 [WARNING][|---- EXTRACT_ENTITY [ AJCPPRINT : 0 -  ] -> ENTITY [ EO_EL44-0010 ] NOT FOUND ----|]
+
+2026-04-06 15:46:11.910 [HIST][Sequencer::GetStatusCodePrint]
+2026-04-06 15:46:11.941 [HIST][Sequencer::GetStatusCodePrint] ==>
+END
+2026-04-06 15:46:11.941 [HIST][Sequencer::UpdateStatusCodePrint] ==>
+Add Status : 201 of AJCPPRINT : AV/006
+2026-04-06 15:46:11.972 [HIST][Sequencer::UpdateStatusCode] ==>
+Add Status : 201
+2026-04-06 15:46:11.972 [HIST][Sequencer::UpdateWPStatus] ==>
+Add Status : InProgress -> [ AJCPPRINT : 1 - AV/006] -> START
+2026-04-06 15:46:11.988 [HIST][Sequencer::UpdateWPStatus] ==>
+Status Added
+2026-04-06 15:46:11.988 [HIST][|---- COVERPAGE [ AJCPPRINT : 1 - AV/006 ] -> START PROCESSING ----|]
+2026-04-06 15:46:15.077 [HIST][|---- COVERPAGE [ AJCPPRINT : 1 - AV/006 ] -> PROCESSING DONE ----|]
+
+2026-04-06 15:46:15.077 [HIST][|---- EO [ AJCPPRINT : 1 - AV/006 ] -> START PROCESSING ----|]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\ADVC_C_Tech_AMM_A318_A319_A320_A321_01-Feb-2026_UAE_19-Feb-2026 until 01-May-2026\UAE\A320 Family\AMM\output.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\AIPC_TRTN_2026-03-09\UAE\A320 Family\AIPC\output.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\AMM_TRTN_2026-04-06\UAE\A320 Family\AMM\output.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\AWM_TRTN_2025-06-30\UAE\A320 Family\AWM\output.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\SRM_TRTN_2025-06-09\ENV\A320 Family\SRM\output.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\TR_C_Tech_AMM_A318_A319_A320_A321_01-Feb-2026_UAE_09-Feb-2026\tranchoring.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\TR_C_Tech_IPC_A318_A319_A320_A321_01-Feb-2026_UAE_13-Feb-2026\tranchoring.sgm]
+AnchorManager::ATA_LoadTrTnAnchorsThread ==> Anchor detected [F:\Apps\APJC_DATA\TR_TN\Airbus\A319_Updates with TNs_06APR2026\TSM_TRTN_2025-11-14\UAE\A320 Family\TSM\output.sgm]
